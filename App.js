@@ -69,7 +69,7 @@ export default function App() {
 
         <View style={styles.banner}>
           <Text style={styles.bannerSmall}>YOUR EVERYDAY STORE</Text>
-          <Text style={styles.bannerTitle}>Find what you{ '\' }re looking for.</Text>
+          <Text style={styles.bannerTitle}>Find what you're looking for.</Text>
           <Text style={styles.bannerText}>Simple shopping, all in one place.</Text>
         </View>
 
