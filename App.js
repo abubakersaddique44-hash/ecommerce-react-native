@@ -25,6 +25,7 @@ export default function App() {
   const [searchText, setSearchText] = useState('');
   const [cart, setCart] = useState([]);
   const [currentScreen, setCurrentScreen] = useState('home');
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
@@ -148,7 +149,9 @@ export default function App() {
                 <Text style={styles.productEmoji}>{product.emoji}</Text>
               </View>
               <Text style={styles.productCategory}>{product.category}</Text>
-              <Text style={styles.productName}>{product.name}</Text>
+              <Pressable onPress={() => { setSelectedProduct(product); setCurrentScreen('details'); }}>
+                <Text style={styles.productName}>{product.name}</Text>
+              </Pressable>
               <View style={styles.productBottom}>
                 <Text style={styles.productPrice}>Rs. {product.price.toLocaleString()}</Text>
                 <Pressable style={styles.addButton} onPress={() => addToCart(product)}>
@@ -167,6 +170,33 @@ export default function App() {
           </View>
         )}
       </>
+    );
+  }
+
+  function renderProductDetails() {
+    if (!selectedProduct) return renderHome();
+
+    return (
+      <View style={styles.cartScreen}>
+        <Pressable onPress={() => setCurrentScreen('home')}>
+          <Text style={styles.backText}>← Back to products</Text>
+        </Pressable>
+        <View style={[styles.detailImage, { backgroundColor: selectedProduct.color }]}>
+          <Text style={styles.detailEmoji}>{selectedProduct.emoji}</Text>
+        </View>
+        <Text style={styles.productCategory}>{selectedProduct.category}</Text>
+        <Text style={styles.detailTitle}>{selectedProduct.name}</Text>
+        <Text style={styles.detailPrice}>Rs. {selectedProduct.price.toLocaleString()}</Text>
+        <Text style={styles.detailDescription}>
+          A great choice from our {selectedProduct.category.toLowerCase()} collection. Add this item to your cart and continue shopping with ShopEase.
+        </Text>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={() => { addToCart(selectedProduct); setCurrentScreen('cart'); }}
+        >
+          <Text style={styles.primaryButtonText}>Add to Cart</Text>
+        </Pressable>
+      </View>
     );
   }
 
@@ -260,7 +290,11 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       {renderHeader()}
       <ScrollView showsVerticalScrollIndicator={false}>
-        {currentScreen === 'home' ? renderHome() : renderCart()}
+        {currentScreen === 'home'
+          ? renderHome()
+          : currentScreen === 'details'
+            ? renderProductDetails()
+            : renderCart()}
       </ScrollView>
       <View style={styles.bottomNav}>
         <Pressable
@@ -424,6 +458,12 @@ const styles = StyleSheet.create({
   navText: { color: '#858592', fontSize: 11, marginTop: 3, fontWeight: '600' },
   navTextActive: { color: '#5B45D6', fontWeight: '800' },
   cartScreen: { paddingBottom: 24 },
+  backText: { color: '#5B45D6', fontSize: 13, fontWeight: '700', marginBottom: 18 },
+  detailImage: { height: 230, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
+  detailEmoji: { fontSize: 92 },
+  detailTitle: { color: '#20202A', fontSize: 25, fontWeight: '800', marginTop: 7 },
+  detailPrice: { color: '#5B45D6', fontSize: 20, fontWeight: '800', marginTop: 10 },
+  detailDescription: { color: '#777783', fontSize: 14, lineHeight: 22, marginTop: 15, marginBottom: 20 },
   cartTitleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
