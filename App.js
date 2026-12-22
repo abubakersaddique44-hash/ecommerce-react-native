@@ -167,6 +167,15 @@ export default function App() {
             <Text style={styles.emptyEmoji}>🔎</Text>
             <Text style={styles.emptyTitle}>No products found</Text>
             <Text style={styles.emptyText}>Try another search or category.</Text>
+            <Pressable
+              style={styles.primaryButton}
+              onPress={() => {
+                setSearchText('');
+                setSelectedCategory('All');
+              }}
+            >
+              <Text style={styles.primaryButtonText}>Clear filters</Text>
+            </Pressable>
           </View>
         )}
       </>
