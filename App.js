@@ -26,6 +26,11 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [currentScreen, setCurrentScreen] = useState('home');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerAddress, setCustomerAddress] = useState('');
+  const [checkoutError, setCheckoutError] = useState('');
+  const [lastOrder, setLastOrder] = useState(null);
 
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
@@ -209,6 +214,137 @@ export default function App() {
     );
   }
 
+  function placeOrder() {
+    const phoneDigits = customerPhone.replace(/\\D/g, '');
+
+    if (!customerName.trim() || !customerPhone.trim() || !customerAddress.trim()) {
+      setCheckoutError('Please complete all fields before placing your order.');
+      return;
+    }
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setCheckoutError('Please enter a valid phone number.');
+      return;
+    }
+
+    const order = {
+      number: Date.now().toString().slice(-6),
+      name: customerName.trim(),
+      phone: customerPhone.trim(),
+      address: customerAddress.trim(),
+      items: cart,
+      total: subtotal,
+    };
+
+    setLastOrder(order);
+    setCart([]);
+    setCheckoutError('');
+    setCurrentScreen('confirmation');
+  }
+
+  function renderCheckout() {
+    return (
+      <View style={styles.cartScreen}>
+        <Pressable onPress={() => setCurrentScreen('cart')}>
+          <Text style={styles.backText}>← Back to cart</Text>
+        </Pressable>
+        <Text style={styles.screenTitle}>Checkout</Text>
+        <Text style={styles.checkoutIntro}>Enter your delivery details to place your demo order.</Text>
+
+        <Text style={styles.fieldLabel}>Full name</Text>
+        <TextInput
+          style={styles.formInput}
+          placeholder="Enter your full name"
+          value={customerName}
+          onChangeText={setCustomerName}
+        />
+
+        <Text style={styles.fieldLabel}>Phone number</Text>
+        <TextInput
+          style={styles.formInput}
+          placeholder="03XXXXXXXXX"
+          keyboardType="phone-pad"
+          value={customerPhone}
+          onChangeText={setCustomerPhone}
+        />
+
+        <Text style={styles.fieldLabel}>Delivery address</Text>
+        <TextInput
+          style={[styles.formInput, styles.addressInput]}
+          placeholder="House, street, area and city"
+          multiline
+          textAlignVertical="top"
+          value={customerAddress}
+          onChangeText={setCustomerAddress}
+        />
+
+        <View style={styles.summaryCard}>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>Items</Text>
+            <Text style={styles.summaryValue}>{cartCount}</Text>
+          </View>
+          <View style={styles.summaryRow}>
+            <Text style={styles.totalLabel}>Order total</Text>
+            <Text style={styles.totalValue}>Rs. {subtotal.toLocaleString()}</Text>
+          </View>
+        </View>
+
+        {checkoutError ? <Text style={styles.errorText}>{checkoutError}</Text> : null}
+
+        <Pressable style={styles.primaryButton} onPress={placeOrder}>
+          <Text style={styles.primaryButtonText}>Place Demo Order</Text>
+        </Pressable>
+        <Text style={styles.demoNote}>No payment will be collected. This is a frontend demo only.</Text>
+      </View>
+    );
+  }
+
+  function renderOrderConfirmation() {
+    if (!lastOrder) return renderHome();
+
+    return (
+      <View style={styles.confirmationCard}>
+        <Text style={styles.successEmoji}>🎉</Text>
+        <Text style={styles.confirmationTitle}>Order placed!</Text>
+        <Text style={styles.confirmationText}>Thanks, {lastOrder.name}. Your demo order has been created successfully.</Text>
+        <View style={styles.orderNumberBox}>
+          <Text style={styles.summaryLabel}>ORDER NUMBER</Text>
+          <Text style={styles.orderNumber}>#{lastOrder.number}</Text>
+        </View>
+        <View style={styles.summaryCard}>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>Items</Text>
+            <Text style={styles.summaryValue}>{lastOrder.items.reduce((total, item) => total + item.quantity, 0)}</Text>
+          </View>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>Phone</Text>
+            <Text style={styles.summaryValue}>{lastOrder.phone}</Text>
+          </View>
+          <Text style={styles.summaryLabel}>Delivery address</Text>
+          <Text style={styles.addressSummary}>{lastOrder.address}</Text>
+          <View style={styles.summaryDivider} />
+          <View style={styles.summaryRow}>
+            <Text style={styles.totalLabel}>Total</Text>
+            <Text style={styles.totalValue}>Rs. {lastOrder.total.toLocaleString()}</Text>
+          </View>
+        </View>
+        <Text style={styles.demoNote}>This order is saved only in the current app session. No real order or payment was submitted.</Text>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={() => {
+            setCustomerName('');
+            setCustomerPhone('');
+            setCustomerAddress('');
+            setLastOrder(null);
+            setCurrentScreen('home');
+          }}
+        >
+          <Text style={styles.primaryButtonText}>Continue Shopping</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
   function renderCart() {
     return (
       <View style={styles.cartScreen}>
@@ -284,11 +420,10 @@ export default function App() {
 
             <Pressable
               style={styles.primaryButton}
-              onPress={() => setCurrentScreen('home')}
+              onPress={() => setCurrentScreen('checkout')}
             >
-              <Text style={styles.primaryButtonText}>Continue Shopping</Text>
+              <Text style={styles.primaryButtonText}>Proceed to Checkout</Text>
             </Pressable>
-            <Text style={styles.demoNote}>Checkout will be added in the next development task.</Text>
           </>
         )}
       </View>
@@ -303,7 +438,11 @@ export default function App() {
           ? renderHome()
           : currentScreen === 'details'
             ? renderProductDetails()
-            : renderCart()}
+            : currentScreen === 'checkout'
+              ? renderCheckout()
+              : currentScreen === 'confirmation'
+                ? renderOrderConfirmation()
+                : renderCart()}
       </ScrollView>
       <View style={styles.bottomNav}>
         <Pressable
@@ -467,6 +606,19 @@ const styles = StyleSheet.create({
   navText: { color: '#858592', fontSize: 11, marginTop: 3, fontWeight: '600' },
   navTextActive: { color: '#5B45D6', fontWeight: '800' },
   cartScreen: { paddingBottom: 24 },
+  checkoutIntro: { color: '#777783', fontSize: 13, marginTop: 7, marginBottom: 16 },
+  fieldLabel: { color: '#292934', fontSize: 12, fontWeight: '700', marginTop: 12, marginBottom: 7 },
+  formInput: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#ECECF2', paddingHorizontal: 13, paddingVertical: 13, fontSize: 13, color: '#292934' },
+  addressInput: { minHeight: 90 },
+  errorText: { color: '#D64C61', fontSize: 12, marginTop: 12 },
+  confirmationCard: { alignItems: 'center', paddingBottom: 25 },
+  successEmoji: { fontSize: 58, marginTop: 25, marginBottom: 12 },
+  confirmationTitle: { color: '#20202A', fontSize: 25, fontWeight: '800' },
+  confirmationText: { color: '#777783', fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 8, marginBottom: 18 },
+  orderNumberBox: { backgroundColor: '#F0EDFF', borderRadius: 14, padding: 15, width: '100%', alignItems: 'center', marginBottom: 14 },
+  orderNumber: { color: '#5B45D6', fontSize: 22, fontWeight: '800', marginTop: 5 },
+  addressSummary: { color: '#292934', fontSize: 12, marginTop: 5, lineHeight: 18 },
+
   backText: { color: '#5B45D6', fontSize: 13, fontWeight: '700', marginBottom: 18 },
   detailImage: { height: 230, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
   detailEmoji: { fontSize: 92 },
