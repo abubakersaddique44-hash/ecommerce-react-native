@@ -14,7 +14,7 @@ A beginner-friendly mobile shopping app built with **React Native**, **Expo**, a
 - [x] Project concept and initial home screen
 - [x] Product details screen with add-to-cart action
 - [x] Shopping cart with quantity controls, remove item and subtotal
-- [ ] Checkout and order confirmation
+- [x] Demo checkout form with validation and order confirmation
 - [ ] Profile and order history
 - [ ] Device testing
 
