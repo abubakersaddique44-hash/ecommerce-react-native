@@ -215,7 +215,7 @@ export default function App() {
   }
 
   function placeOrder() {
-    const phoneDigits = customerPhone.replace(/\\D/g, '');
+    const phoneDigits = customerPhone.replace(/\D/g, '');
 
     if (!customerName.trim() || !customerPhone.trim() || !customerAddress.trim()) {
       setCheckoutError('Please complete all fields before placing your order.');
