@@ -255,6 +255,7 @@ export default function App() {
         <TextInput
           style={styles.formInput}
           placeholder="Enter your full name"
+          autoCapitalize="words"
           value={customerName}
           onChangeText={setCustomerName}
         />
