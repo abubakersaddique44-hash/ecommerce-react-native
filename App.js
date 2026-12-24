@@ -256,6 +256,7 @@ export default function App() {
           style={styles.formInput}
           placeholder="Enter your full name"
           autoCapitalize="words"
+          maxLength={60}
           value={customerName}
           onChangeText={setCustomerName}
         />
