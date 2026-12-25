@@ -266,6 +266,7 @@ export default function App() {
           style={styles.formInput}
           placeholder="03XXXXXXXXX"
           keyboardType="phone-pad"
+          maxLength={15}
           value={customerPhone}
           onChangeText={setCustomerPhone}
         />
