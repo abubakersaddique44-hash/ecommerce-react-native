@@ -281,6 +281,7 @@ export default function App() {
           value={customerAddress}
           onChangeText={setCustomerAddress}
         />
+        <Text style={styles.addressHelper}>Include your house number, street, area and city.</Text>
 
         <View style={styles.summaryCard}>
           <View style={styles.summaryRow}>
@@ -615,6 +616,7 @@ const styles = StyleSheet.create({
   phoneHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
   formInput: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#ECECF2', paddingHorizontal: 13, paddingVertical: 13, fontSize: 13, color: '#292934' },
   addressInput: { minHeight: 90 },
+  addressHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
   errorText: { color: '#D64C61', fontSize: 12, marginTop: 12 },
   confirmationCard: { alignItems: 'center', paddingBottom: 25 },
   successEmoji: { fontSize: 58, marginTop: 25, marginBottom: 12 },
