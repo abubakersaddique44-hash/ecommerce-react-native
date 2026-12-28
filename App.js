@@ -276,6 +276,7 @@ export default function App() {
         <TextInput
           style={[styles.formInput, styles.addressInput]}
           placeholder="House, street, area and city"
+          maxLength={150}
           multiline
           textAlignVertical="top"
           value={customerAddress}
