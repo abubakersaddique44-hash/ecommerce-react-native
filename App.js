@@ -283,6 +283,7 @@ export default function App() {
           onChangeText={setCustomerAddress}
         />
         <Text style={styles.addressHelper}>Include your house number, street, area and city.</Text>
+        <Text style={styles.addressCounter}>{customerAddress.length} / 150 characters</Text>
 
         <View style={styles.summaryCard}>
           <View style={styles.summaryRow}>
