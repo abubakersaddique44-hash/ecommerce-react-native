@@ -619,6 +619,7 @@ const styles = StyleSheet.create({
   formInput: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#ECECF2', paddingHorizontal: 13, paddingVertical: 13, fontSize: 13, color: '#292934' },
   addressInput: { minHeight: 90 },
   addressHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
+  addressCounter: { color: '#777783', fontSize: 10, textAlign: 'right', marginTop: 4 },
   errorText: { color: '#D64C61', fontSize: 12, marginTop: 12 },
   confirmationCard: { alignItems: 'center', paddingBottom: 25 },
   successEmoji: { fontSize: 58, marginTop: 25, marginBottom: 12 },
