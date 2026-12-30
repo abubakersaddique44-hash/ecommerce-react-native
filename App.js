@@ -284,6 +284,11 @@ export default function App() {
         />
         <Text style={styles.addressHelper}>Include your house number, street, area and city.</Text>
         <Text style={styles.addressCounter}>{customerAddress.length} / 150 characters</Text>
+        {customerAddress.length > 0 && (
+          <Pressable onPress={() => setCustomerAddress('')}>
+            <Text style={styles.clearAddressText}>Clear address</Text>
+          </Pressable>
+        )}
 
         <View style={styles.summaryCard}>
           <View style={styles.summaryRow}>
@@ -620,6 +625,7 @@ const styles = StyleSheet.create({
   addressInput: { minHeight: 90 },
   addressHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
   addressCounter: { color: '#777783', fontSize: 10, textAlign: 'right', marginTop: 4 },
+  clearAddressText: { color: '#5B45D6', fontSize: 11, fontWeight: '700', textAlign: 'right', marginTop: 6 },
   errorText: { color: '#D64C61', fontSize: 12, marginTop: 12 },
   confirmationCard: { alignItems: 'center', paddingBottom: 25 },
   successEmoji: { fontSize: 58, marginTop: 25, marginBottom: 12 },
