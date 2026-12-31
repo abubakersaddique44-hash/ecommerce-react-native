@@ -271,6 +271,11 @@ export default function App() {
           onChangeText={setCustomerPhone}
         />
         <Text style={styles.phoneHelper}>Enter a valid phone number (10–15 digits).</Text>
+        {customerPhone.length > 0 && (
+          <Pressable onPress={() => setCustomerPhone('')}>
+            <Text style={styles.clearPhoneText}>Clear phone number</Text>
+          </Pressable>
+        )}
 
         <Text style={styles.fieldLabel}>Delivery address</Text>
         <TextInput
@@ -621,6 +626,7 @@ const styles = StyleSheet.create({
   checkoutIntro: { color: '#777783', fontSize: 13, marginTop: 7, marginBottom: 16 },
   fieldLabel: { color: '#292934', fontSize: 12, fontWeight: '700', marginTop: 12, marginBottom: 7 },
   phoneHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
+  clearPhoneText: { color: '#5B45D6', fontSize: 11, fontWeight: '700', textAlign: 'right', marginTop: 6 },
   formInput: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#ECECF2', paddingHorizontal: 13, paddingVertical: 13, fontSize: 13, color: '#292934' },
   addressInput: { minHeight: 90 },
   addressHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
