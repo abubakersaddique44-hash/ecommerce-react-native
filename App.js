@@ -294,6 +294,18 @@ export default function App() {
             <Text style={styles.clearAddressText}>Clear address</Text>
           </Pressable>
         )}
+        {(customerName.length > 0 || customerPhone.length > 0 || customerAddress.length > 0) && (
+          <Pressable
+            onPress={() => {
+              setCustomerName('');
+              setCustomerPhone('');
+              setCustomerAddress('');
+              setCheckoutError('');
+            }}
+          >
+            <Text style={styles.clearAllText}>Clear all fields</Text>
+          </Pressable>
+        )}
 
         <View style={styles.summaryCard}>
           <View style={styles.summaryRow}>
@@ -632,6 +644,7 @@ const styles = StyleSheet.create({
   addressHelper: { color: '#898995', fontSize: 11, marginTop: 6 },
   addressCounter: { color: '#777783', fontSize: 10, textAlign: 'right', marginTop: 4 },
   clearAddressText: { color: '#5B45D6', fontSize: 11, fontWeight: '700', textAlign: 'right', marginTop: 6 },
+  clearAllText: { color: '#D64C61', fontSize: 12, fontWeight: '700', textAlign: 'center', marginTop: 14 },
   errorText: { color: '#D64C61', fontSize: 12, marginTop: 12 },
   confirmationCard: { alignItems: 'center', paddingBottom: 25 },
   successEmoji: { fontSize: 58, marginTop: 25, marginBottom: 12 },
