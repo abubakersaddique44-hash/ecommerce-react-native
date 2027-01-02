@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   SafeAreaView,
+  Alert,
   View,
   Text,
   TextInput,
@@ -297,10 +298,23 @@ export default function App() {
         {(customerName.length > 0 || customerPhone.length > 0 || customerAddress.length > 0) && (
           <Pressable
             onPress={() => {
-              setCustomerName('');
-              setCustomerPhone('');
-              setCustomerAddress('');
-              setCheckoutError('');
+              Alert.alert(
+                'Clear all fields?',
+                'This will remove your name, phone number and delivery address.',
+                [
+                  { text: 'Cancel', style: 'cancel' },
+                  {
+                    text: 'Clear',
+                    style: 'destructive',
+                    onPress: () => {
+                      setCustomerName('');
+                      setCustomerPhone('');
+                      setCustomerAddress('');
+                      setCheckoutError('');
+                    },
+                  },
+                ]
+              );
             }}
           >
             <Text style={styles.clearAllText}>Clear all fields</Text>
